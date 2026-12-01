@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Let's go on a tour! Click Agree or Disagree to see what happens." />
+  <title>Let's Go on a Tour</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: "Inter", sans-serif;
+      background-color: #f9fafb;
+      color: #111827;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    button {
+      padding: 10px 22px;
+      font-size: 15px;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background-color: #ffffff;
+      transition: background-color 0.15s ease;
+    }
+
+    button:hover {
+      background-color: #f3f4f6;
+    }
+
+    #response {
+      font-size: 18px;
+      min-height: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Let's Go on a Tour</h1>
+
+  <div class="buttons">
+    <button onclick="onAgree()">Agree</button>
+    <button onclick="onDisagree()">Disagree</button>
+  </div>
+
+  <div id="response"></div>
+
+  <script>
+    let agreeMessages = [];
+    let disagreeMessages = [];
+    let agree = false;
+
+    // Load both JSON files
+    Promise.all([
+      fetch("agree.json").then(res => res.json()),
+      fetch("disagree.json").then(res => res.json())
+    ])
+      .then(([agreeData, disagreeData]) => {
+        agreeMessages = agreeData;
+        disagreeMessages = disagreeData;
+      })
+      .catch(err => console.error("Failed to load JSON files:", err));
+
+    function onAgree() {
+      agree = true;
+      showAgreement();
+    }
+
+    function onDisagree() {
+      agree = false;
+      showAgreement();
+    }
+
+    function showAgreement() {
+      const list = agree ? agreeMessages : disagreeMessages;
+      if (!list.length) return;
+      const randomMessage = list[Math.floor(Math.random() * list.length)];
+      document.getElementById("response").textContent = randomMessage;
+    }
+  </script>
+
+</body>
+</html>
